@@ -1,8 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.7.0"
-  python_min: "3.13"
+  version: "0.7.1"
 
 recipe:
   name: phreeqpy
@@ -16,7 +15,7 @@ outputs:
       name: phreeqpy
     source:
       url: https://pypi.org/packages/source/p/phreeqpy/phreeqpy-${{ version }}.tar.gz
-      sha256: 44371f9515ae57fe726e96b72f6ed5a3c69cdd1888ba2f5c0ccc257792c36da5
+      sha256: 5bbf607c6faa9294ad24f635d0bded09e514ffdd282707ccd6bb43af4dff73fd
     build:
       noarch: python
       script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
@@ -62,7 +61,7 @@ outputs:
       name: phreeqpy-slim
     source:
       url: https://pypi.org/packages/source/p/phreeqpy-slim/phreeqpy_slim-${{ version }}.tar.gz
-      sha256: c2fbc9ec9f1ffa068f4e29802924a1645e6283038ba818a3975df634681403b2
+      sha256: d7a4b27c51d9c36f8fada9620080560b859b28460079c97b39adb5becec794bc
     build:
       noarch: python
       script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
