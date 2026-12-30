@@ -3,75 +3,46 @@ About phreeqpy-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/phreeqpy-feedstock/blob/main/LICENSE.txt)
 
-Home: http://www.phreeqpy.com/
 
-Package license: BSD-3-Clause
+About phreeqpy
+--------------
+
+Home: https://www.phreeqpy.com/
+
+Package license: BSD-3-Clause AND LicenseRef-USGS-Public-Domain
 
 Summary: Python tools for PHREEQC
+
+Development: https://github.com/hydrocomputing/phreeqpy
+
+Documentation: https://phreeqpy.readthedocs.io/
+
+About phreeqpy-slim
+-------------------
+
+Home: https://www.phreeqpy.com/
+
+Package license: BSD-3-Clause AND LicenseRef-USGS-Public-Domain
+
+Summary: Python tools for PHREEQC without dependencies
+
+Development: https://github.com/hydrocomputing/phreeqpy
+
+Documentation: https://phreeqpy.readthedocs.io/
+
+The same code as phreeqpy, without an IPhreeqc library. Supply your own.
+Install either phreeqpy or phreeqpy-slim, not both.
 
 Current build status
 ====================
 
 
 <table><tr>
-    <td>GitHub Actions</td>
+    <td>All platforms:</td>
     <td>
       <a href="https://github.com/conda-forge/phreeqpy-feedstock/actions/workflows/conda-build.yml">
         <img src="https://github.com/conda-forge/phreeqpy-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
       </a>
-    </td>
-  </tr>
-    
-  <tr>
-    <td>Azure</td>
-    <td>
-      <details>
-        <summary>
-          <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=777&branchName=main">
-            <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/phreeqpy-feedstock?branchName=main">
-          </a>
-        </summary>
-        <table>
-          <thead><tr><th>Variant</th><th>Status</th></tr></thead>
-          <tbody><tr>
-              <td>osx_64_python3.11.____cpython</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=777&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/phreeqpy-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_python3.11.____cpython" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_64_python3.12.____cpython</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=777&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/phreeqpy-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_python3.12.____cpython" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_64_python3.13.____cp313</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=777&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/phreeqpy-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_python3.13.____cp313" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_64_python3.14.____cp314</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=777&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/phreeqpy-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_python3.14.____cp314" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_64_python3.15.____cp315</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=777&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/phreeqpy-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_python3.15.____cp315" alt="variant">
-                </a>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </details>
     </td>
   </tr>
 </table>
@@ -82,6 +53,7 @@ Current release info
 | Name | Downloads | Version | Platforms |
 | --- | --- | --- | --- |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-phreeqpy-green.svg)](https://anaconda.org/conda-forge/phreeqpy) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/phreeqpy.svg)](https://anaconda.org/conda-forge/phreeqpy) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/phreeqpy.svg)](https://anaconda.org/conda-forge/phreeqpy) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/phreeqpy.svg)](https://anaconda.org/conda-forge/phreeqpy) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-phreeqpy--slim-green.svg)](https://anaconda.org/conda-forge/phreeqpy-slim) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/phreeqpy-slim.svg)](https://anaconda.org/conda-forge/phreeqpy-slim) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/phreeqpy-slim.svg)](https://anaconda.org/conda-forge/phreeqpy-slim) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/phreeqpy-slim.svg)](https://anaconda.org/conda-forge/phreeqpy-slim) |
 
 Installing phreeqpy
 ===================
@@ -100,7 +72,7 @@ How to use
 <summary>With conda</summary>
 
 ```
-conda install phreeqpy
+conda install phreeqpy phreeqpy-slim
 ```
 
 </details>
@@ -109,7 +81,7 @@ conda install phreeqpy
 <summary>With mamba</summary>
 
 ```
-mamba install phreeqpy
+mamba install phreeqpy phreeqpy-slim
 ```
 
 </details>
@@ -119,9 +91,9 @@ mamba install phreeqpy
 
 ```
 # for adding to your local project
-pixi add phreeqpy
+pixi add phreeqpy phreeqpy-slim
 # for installing globally
-pixi global install phreeqpy
+pixi global install phreeqpy phreeqpy-slim
 ```
 
 </details>
@@ -175,6 +147,7 @@ mamba repoquery depends phreeqpy --channel conda-forge
 </details>
 
 
+
 About conda-forge
 =================
 
@@ -189,9 +162,7 @@ for each of the installable packages. Such a repository is known as a *feedstock
 A feedstock is made up of a conda recipe (the instructions on what and how to build
 the package) and the necessary configurations for automatic building using freely
 available continuous integration services. Thanks to the awesome service provided by
-[Azure](https://azure.microsoft.com/en-us/services/devops/), [GitHub](https://github.com/),
-[CircleCI](https://circleci.com/), [AppVeyor](https://www.appveyor.com/),
-[Drone](https://cloud.drone.io/welcome), and [TravisCI](https://travis-ci.com/)
+[Azure](https://azure.microsoft.com/en-us/services/devops/) and [GitHub](https://github.com/)
 it is possible to build and upload installable packages to the
 [conda-forge](https://anaconda.org/conda-forge) [anaconda.org](https://anaconda.org/)
 channel for Linux, Windows and OSX respectively.
@@ -242,4 +213,5 @@ Feedstock Maintainers
 =====================
 
 * [@ocefpaf](https://github.com/ocefpaf/)
+* [@pya](https://github.com/pya/)
 

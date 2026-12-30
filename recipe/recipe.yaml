@@ -1,0 +1,121 @@
+schema_version: 1
+
+context:
+  version: "0.7.1"
+
+recipe:
+  name: phreeqpy
+  version: ${{ version }}
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: phreeqpy
+    source:
+      url: https://pypi.org/packages/source/p/phreeqpy/phreeqpy-${{ version }}.tar.gz
+      sha256: 5bbf607c6faa9294ad24f635d0bded09e514ffdd282707ccd6bb43af4dff73fd
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+      python:
+        entry_points:
+          - phreeqpy = phreeqpy.cli:main
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - pip
+        - uv-build >=0.14.0,<0.15.0
+      run:
+        - python >=${{ python_min }}
+        - pandas
+        - phreeqcrm >=0.0.17
+    tests:
+      - python:
+          imports:
+            - phreeqpy
+            - phreeqpy.iphreeqc.phreeqc_dll
+            - phreeqpy.phreeqcrm
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+      - script:
+          - phreeqpy info
+          - python -c "from phreeqpy.iphreeqc.phreeqc_dll import IPhreeqc; IPhreeqc(auto_load_database=True).run_string('SOLUTION 1')"
+        requirements:
+          run:
+            - python ${{ python_min }}.*
+    about:
+      summary: Python tools for PHREEQC
+      license: BSD-3-Clause AND LicenseRef-USGS-Public-Domain
+      license_file:
+        - LICENSE
+        - NOTICE-PHREEQC
+      homepage: https://www.phreeqpy.com/
+      documentation: https://phreeqpy.readthedocs.io/
+      repository: https://github.com/hydrocomputing/phreeqpy
+
+  - package:
+      name: phreeqpy-slim
+    source:
+      url: https://pypi.org/packages/source/p/phreeqpy-slim/phreeqpy_slim-${{ version }}.tar.gz
+      sha256: d7a4b27c51d9c36f8fada9620080560b859b28460079c97b39adb5becec794bc
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+      python:
+        entry_points:
+          - phreeqpy = phreeqpy.cli:main
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - pip
+        - uv-build >=0.14.0,<0.15.0
+      run:
+        - python >=${{ python_min }}
+      run_constraints:
+        # Both packages contain the same files.
+        - phreeqpy <0a0
+    tests:
+      - python:
+          imports:
+            - phreeqpy
+            - phreeqpy.iphreeqc.phreeqc_dll
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+      - script:
+          - phreeqpy --help
+        requirements:
+          run:
+            - python ${{ python_min }}.*
+    about:
+      summary: Python tools for PHREEQC without dependencies
+      description: |
+        The same code as phreeqpy, without an IPhreeqc library. Supply your own.
+        Install either phreeqpy or phreeqpy-slim, not both.
+      license: BSD-3-Clause AND LicenseRef-USGS-Public-Domain
+      license_file:
+        - LICENSE
+        - NOTICE-PHREEQC
+      homepage: https://www.phreeqpy.com/
+      documentation: https://phreeqpy.readthedocs.io/
+      repository: https://github.com/hydrocomputing/phreeqpy
+
+about:
+  summary: Python tools for PHREEQC
+  license: BSD-3-Clause AND LicenseRef-USGS-Public-Domain
+  license_file:
+    - LICENSE
+    - NOTICE-PHREEQC
+  homepage: https://www.phreeqpy.com/
+  documentation: https://phreeqpy.readthedocs.io/
+  repository: https://github.com/hydrocomputing/phreeqpy
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - pya
