@@ -1,4 +1,4 @@
-{% set version = "0.4.0" %}
+{% set version = "0.7.1" %}
 
 package:
   name: phreeqpy
@@ -6,10 +6,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/phreeqpy/phreeqpy-{{ version }}.tar.gz
-  sha256: 31b21b9eb18af0d1d53b99555e7199cba44fd5159c8e20c0a8711f45cb55ed19
+  sha256: 5bbf607c6faa9294ad24f635d0bded09e514ffdd282707ccd6bb43af4dff73fd
 
 build:
-  number: 7
+  number: 0
   script: {{ PYTHON }} -m pip install . --no-deps -vv
 
 requirements:
